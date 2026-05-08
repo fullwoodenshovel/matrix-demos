@@ -1,4 +1,4 @@
-use std::sync::{LazyLock, Mutex};
+use std::sync::Mutex;
 
 use macroquad::prelude::*;
 use common_matrix::prelude::*;
@@ -44,7 +44,7 @@ fn decompose_vec(frame_data: FrameData) -> bool {
 }
 
 fn interactive_decomposition(frame_data: FrameData) -> bool {
-    static VEC: LazyLock<Mutex<Vec2>> = LazyLock::new(|| Mutex::new(vec2(3.0, 5.0)));
+    static VEC: Mutex<Vec2> = Mutex::new(vec2(3.0, 5.0));
     let mut vec = VEC.lock().unwrap();
     let transform = frame_data.transform;
 
