@@ -205,7 +205,9 @@ impl FrameCheck {
             self.time -= duration;
             None
         } else {
-            Some(self.time / duration)
+            let result = self.time / duration;
+            self.time = -f32::INFINITY;
+            Some(result)
         }
     }
 
@@ -215,6 +217,10 @@ impl FrameCheck {
 
     pub fn smoother_test(&mut self, duration: f32) -> Option<f32> {
         Some(smoother_step(self.test(duration)?))
+    }
+
+    pub fn frames_finished(&self) -> bool {
+        self.time != -f32::INFINITY
     }
 }
 

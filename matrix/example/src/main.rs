@@ -9,9 +9,8 @@ async fn main() {
 }
 
 fn make_vec(frame_data: FrameData) -> bool {
-    let time = frame_data.time;
     let transform = frame_data.transform;
-    let mut check = FrameCheck::new(time);
+    let mut check = FrameCheck::new(frame_data.time);
 
     display_background(transform);
     transform.point_of_interest(vec2(-3.0, -3.0));
@@ -19,14 +18,13 @@ fn make_vec(frame_data: FrameData) -> bool {
 
     if let Some(frac) = check.smoother_test(1.5) {
         display_vec(frac * vec2(3.0, 5.0), transform, "");
-    } else { return true; }
-    false
+    }
+    check.frames_finished()
 }
 
 fn decompose_vec(frame_data: FrameData) -> bool {
-    let time = frame_data.time;
     let transform = frame_data.transform;
-    let mut check = FrameCheck::new(time);
+    let mut check = FrameCheck::new(frame_data.time);
 
     display_background(transform);
     transform.point_of_interest(vec2(-3.0, -3.0));
@@ -41,15 +39,13 @@ fn decompose_vec(frame_data: FrameData) -> bool {
         display_vec_offset((1.0 - frac) * vec2(0.0, -5.0), vec2(3.0, (1.0 - frac) * 5.0), transform, "");
         display_point(vec2(0.0, 5.0), transform, "5.0", RED, frac * 5.0);
         display_point(vec2(3.0, 0.0), transform, "3.0", RED, frac * 5.0);
-    } else { return true; }
-    false
+    }
+    check.frames_finished()
 }
 
 fn interactive_decomposition(frame_data: FrameData) -> bool {
     static VEC: LazyLock<Mutex<Vec2>> = LazyLock::new(|| Mutex::new(vec2(3.0, 5.0)));
     let mut vec = VEC.lock().unwrap();
-
-    let time = frame_data.time;
     let transform = frame_data.transform;
 
     display_background(transform);
@@ -63,5 +59,5 @@ fn interactive_decomposition(frame_data: FrameData) -> bool {
         *vec = transform.screen_to_world(mouse_vec())
     }
 
-    time > 0.0
+    frame_data.time > 0.0
 }
