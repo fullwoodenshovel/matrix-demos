@@ -1163,6 +1163,11 @@ pub fn display_mat_all(mat: Mat2, transform: &mut Transform, labeli: &str, label
 }
 
 pub fn display_mat_background_with_col(mat: Mat2, transform: &Transform, axis: Color, others: Color) {
+    let complete_overlay = || {
+        let i = mat.i();
+        let j = mat.j();
+        (i.x * j.y - i.y * j.x).abs() / i.length().max(j.length()) <= 2.0 / transform.scale
+    };
     if mat.det() == 0.0 {
         let dir = {
             let trial = mat.i();
@@ -1178,9 +1183,7 @@ pub fn display_mat_background_with_col(mat: Mat2, transform: &Transform, axis: C
         transform.draw_line(dir, vec2(0.0, 0.0), 2.0, axis);
     } else if mat.i().length() * transform.scale < 2.0 || mat.j().length() * transform.scale < 2.0 {
         clear_background(others);
-    } else if transform.world_to_screen(mat.i()).distance(transform.world_to_screen(mat.j())) < 2.0 ||
-        transform.world_to_screen(vec2(0.0, 0.0)).distance(transform.world_to_screen(mat.i() + mat.j())) < 2.0
-    {
+    } else if complete_overlay() {
         draw_rectangle(0.0, 0.0, transform.screen_dims.x, transform.screen_dims.y, others);
     } else {
         let mut neg_x = -1.0;
