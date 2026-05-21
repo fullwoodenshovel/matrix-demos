@@ -73,13 +73,16 @@ impl Transform {
         
         const SPEED: f32 = 0.03;
 
-        let prev_actual = self.prev_actual.unwrap_or(Rect::new(-1.0, -1.0, 2.0, 2.0));
-        let actual = Rect::new(
-            self.target_rect.x * SPEED + prev_actual.x * (1.0 - SPEED),
-            self.target_rect.y * SPEED + prev_actual.y * (1.0 - SPEED),
-            self.target_rect.w * SPEED + prev_actual.w * (1.0 - SPEED),
-            self.target_rect.h * SPEED + prev_actual.h * (1.0 - SPEED)
-        );
+        let actual = if let Some(prev_actual) = self.prev_actual {
+            Rect::new(
+                self.target_rect.x * SPEED + prev_actual.x * (1.0 - SPEED),
+                self.target_rect.y * SPEED + prev_actual.y * (1.0 - SPEED),
+                self.target_rect.w * SPEED + prev_actual.w * (1.0 - SPEED),
+                self.target_rect.h * SPEED + prev_actual.h * (1.0 - SPEED)
+            )
+        } else {
+            self.target_rect
+        };
         
         self.prev_actual = Some(actual);
         let conservative = Rect::new(

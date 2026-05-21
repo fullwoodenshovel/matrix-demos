@@ -171,6 +171,7 @@ pub async fn default_main(mut slides: Vec<Box<SlideType>>) {
     let mut slideshow = Slideshow::new();
     let mut whiteboard = Whiteboard::new();
     let mut transform = Transform::default();
+    slides[0](FrameData { time: 0.0, whiteboard: &mut whiteboard, transform: &mut transform });
     loop {
         slideshow.update(&mut transform);
         if slides.len() <= slideshow.visual_number {
