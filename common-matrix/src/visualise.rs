@@ -37,12 +37,12 @@ pub fn visualise(index: usize, time: f32, ex: &Ex, transform: &mut Transform) ->
 
 pub fn display_background(transform: &Transform) {
     let rect = transform.rect();
-    let pos = rect.point().floor().as_i64vec2() - 1;
-    let size = rect.size().ceil().as_i64vec2() + 2;
 
     if transform.scale < 2.0 {
         draw_rectangle(0.0, 0.0, transform.screen_dims.x, transform.screen_dims.y, DARKGRAY);
     } else {
+        let pos = rect.point().floor().as_i64vec2() - 1;
+        let size = rect.size().ceil().as_i64vec2() + 2;
         for x in pos.x..pos.x + size.x {
             let x = transform.world_to_screen(vec2(x as f32, 0.0)).x;
             draw_line(x, 0.0, x, transform.screen_dims[1], 2.0, DARKGRAY);
