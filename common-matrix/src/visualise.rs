@@ -1230,7 +1230,7 @@ pub fn display_vec_offset_with_col(vec: Vec2, offset: Vec2, transform: &mut Tran
     draw_line(p1.x, p1.y, p2.x, p2.y, 3.0, colour);
     let pos = transform.world_to_screen(vec + offset) + normalized * 20.0;
     draw_text(label, pos.x, pos.y, arrow_multiplier * 26.0, colour);
-    
+
     let end = transform.world_to_screen(vec + offset);
     draw_triangle(
         end,
@@ -1241,6 +1241,19 @@ pub fn display_vec_offset_with_col(vec: Vec2, offset: Vec2, transform: &mut Tran
 
     transform.point_of_interest(vec + offset);
     transform.point_of_interest(offset);
+}
+
+pub fn display_line(start: Vec2, end: Vec2, transform: &mut Transform, label: &str, colour: Color) {
+    let vec = end - start;
+    let arrow_multiplier = (transform.scale * vec.length()).min(20.0) / 20.0;
+    let p1 = transform.world_to_screen(start);
+    let p2 = transform.world_to_screen(end);
+    draw_line(p1.x, p1.y, p2.x, p2.y, 3.0, colour);
+    let text_pos = (p1 + p2) / 2.0 + (end - start).perp().normalize() * 26.0;
+    draw_text(label, text_pos.x, text_pos.y, arrow_multiplier * 26.0, colour);
+
+    transform.point_of_interest(start);
+    transform.point_of_interest(end);
 }
 
 pub fn display_point(point: Vec2, transform: &mut Transform, label: &str, colour: Color, size: f32) {
