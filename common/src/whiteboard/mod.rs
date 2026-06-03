@@ -8,8 +8,8 @@ pub struct Whiteboard {
     redo: Vec<Command>,
     current_command: Option<Command>,
     screen: RenderTarget,
-    enabled: bool,
-    overlay: bool
+    pub enabled: bool,
+    pub overlay: bool
 }
 
 pub enum Command {
@@ -93,10 +93,6 @@ impl Whiteboard {
             self.blit_screen();
             self.handle_controls();
         }
-    }
-
-    pub fn is_enabled(&self) -> bool {
-        self.enabled
     }
 
     /// # Warning
