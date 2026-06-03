@@ -93,6 +93,18 @@ impl Transform {
         );
         self.modify_from_rect(conservative);
 
+        #[cfg(feature = "debug_points")]
+        {
+            let point = self.world_to_screen(actual.point());
+            let mut size = self.scale * actual.size();
+            size.y *= -1.0;
+            draw_rectangle_lines(point.x, point.y, size.x, size.y, 5.0, RED);
+            let point = self.world_to_screen(self.target_rect.point());
+            let mut size = self.scale * self.target_rect.size();
+            size.y *= -1.0;
+            draw_rectangle_lines(point.x, point.y, size.x, size.y, 5.0, GREEN);
+        }
+
         self.target_rect = Rect::new(0.0, 0.0, 0.0, 0.0);
 
     }
