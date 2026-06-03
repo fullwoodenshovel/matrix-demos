@@ -167,9 +167,22 @@ pub struct FrameData<'a> {
 
 type SlideType = dyn FnMut(FrameData) -> bool;
 
-pub async fn default_main(mut slides: Vec<Box<SlideType>>) {
+pub struct Config {
+    pub start_whiteboard: bool,
+    pub whiteboard_overlay: bool,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Self { start_whiteboard: true, whiteboard_overlay: true }
+    }
+}
+
+pub async fn default_main(mut slides: Vec<Box<SlideType>>, config: Config) {
     let mut slideshow = Slideshow::new();
     let mut whiteboard = Whiteboard::new();
+    whiteboard.enabled = config.start_whiteboard;
+    whiteboard.overlay = config.whiteboard_overlay;
     let mut transform = Transform::default();
     slides[0](FrameData { time: 0.0, whiteboard: &mut whiteboard, transform: &mut transform });
     loop {

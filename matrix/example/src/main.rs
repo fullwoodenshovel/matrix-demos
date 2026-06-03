@@ -5,7 +5,11 @@ use common_matrix::prelude::*;
 
 #[macroquad::main(conf)]
 async fn main() {
-    default_main(vec![Box::new(make_vec), Box::new(decompose_vec), Box::new(interactive_decomposition)]).await;
+    default_main(vec![
+        Box::new(make_vec),
+        Box::new(decompose_vec),
+        Box::new(interactive_decomposition)
+    ], Config::default()).await;
 }
 
 fn make_vec(frame_data: FrameData) -> bool {
@@ -55,7 +59,7 @@ fn interactive_decomposition(frame_data: FrameData) -> bool {
     display_point(vec2(0.0, vec.y), transform, &format!("{:.1}", vec.y), RED, 5.0);
     display_point(vec2(vec.x, 0.0), transform, &format!("{:.1}", vec.x), RED, 5.0);
 
-    if !frame_data.whiteboard.is_enabled() && is_mouse_button_down(MouseButton::Left) {
+    if !frame_data.whiteboard.enabled && is_mouse_button_down(MouseButton::Left) {
         *vec = transform.screen_to_world(mouse_vec())
     }
 
